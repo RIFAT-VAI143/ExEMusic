@@ -171,7 +171,7 @@ fun AboutScreen(
             title = stringResource(R.string.community_section),
             items = listOf(
                 IosSettingsItem(
-                    icon = rememberVectorPainter(SfSymbols.Monochrome.SFPaperplane),
+                    icon = rememberVectorPainter(SfSymbols.Monochrome.SFInfoCircle),
                     title = { Text(stringResource(R.string.telegram_channel)) },
                     description = { Text(stringResource(R.string.join_telegram)) },
                     onClick = { uriHandler.safeOpenUri(context, "https://t.me/+ZUqCRnxxr3E0MzU9") }
