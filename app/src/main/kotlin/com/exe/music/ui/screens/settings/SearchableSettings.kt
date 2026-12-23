@@ -342,7 +342,6 @@ fun getAllSearchableSettings(): List<SearchableSetting> {
         SearchableSetting(stringResource(R.string.scrobble_delay_minutes), null, "Accounts & services", "settings/integrations/lastfm"),
         SearchableSetting(stringResource(R.string.developer_name), null, "Help & diagnostics", "settings/about"),
         SearchableSetting(stringResource(R.string.github_repository), null, "Help & diagnostics", "settings/about"),
-        SearchableSetting(stringResource(R.string.discord_channel), null, "Help & diagnostics", "settings/about"),
         SearchableSetting(stringResource(R.string.support_upi), null, "Help & diagnostics", "settings/about"),
         SearchableSetting(stringResource(R.string.support_kofi), null, "Help & diagnostics", "settings/about"),
         SearchableSetting(stringResource(R.string.installed_date_title), null, "Help & diagnostics", "settings/about"),
