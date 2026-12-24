@@ -45,7 +45,7 @@ def main():
     for value in args.apks:
         path = Path(value)
         name = path.name
-        match = re.fullmatch(r"exe-(universal|arm32)-(gms|foss)\.apk", name)
+        match = re.fullmatch(r"exemusic-(universal|arm32)-(gms|foss)\.apk", name)
         if not match or not path.is_file() or path.stat().st_size == 0:
             parser.error(f"unexpected or empty APK: {path}")
         abi, variant = match.groups()
@@ -73,7 +73,7 @@ def main():
         value = re.sub(r"[`*_~]", "", value)
         summary_parts.append(value)
     summary = " ".join(summary_parts)[:800]
-    result = {"schemaVersion": 1, "packageName": "com.exe.music", "version": args.display_version or args.version,
+    result = {"schemaVersion": 1, "packageName": "com.exemusic.music", "version": args.display_version or args.version,
               "channel": "nightly" if args.nightly_run else "stable",
               "versionCode": args.version_code + args.nightly_run,
               "description": summary or f"ExEMusic {args.version}", "changelog": changelog,

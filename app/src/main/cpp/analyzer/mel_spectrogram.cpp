@@ -27,7 +27,7 @@
 #include <complex>
 #include <vector>
 
-namespace exe::smart {
+namespace exemusic::smart {
 namespace {
 
 constexpr double kPi = 3.14159265358979323846;
@@ -216,4 +216,4 @@ BeatSpectrogram ComputeBeatSpectrogram(
   return result;
 }
 
-}  // namespace exe::smart
+}  // namespace exemusic::smart

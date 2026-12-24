@@ -41,7 +41,7 @@ typedef struct {
     ExEMusicEqualizerBand bands[EXEMUSIC_EQ_MAX_BANDS];
 } ExEMusicEqualizerTapState;
 
-static inline void exe_eq_set_coefficients(
+static inline void exemusic_eq_set_coefficients(
     ExEMusicEqualizerBand *band,
     double b0,
     double b1,
@@ -62,7 +62,7 @@ static inline void exe_eq_set_coefficients(
     band->active = 1;
 }
 
-static inline void exe_eq_prepare_band(ExEMusicEqualizerBand *band, double sampleRate) {
+static inline void exemusic_eq_prepare_band(ExEMusicEqualizerBand *band, double sampleRate) {
     if (band->frequency <= 0.0 || band->frequency >= sampleRate / 2.0 || band->q <= 0.0) {
         band->active = 0;
         return;
@@ -79,7 +79,7 @@ static inline void exe_eq_prepare_band(ExEMusicEqualizerBand *band, double sampl
     switch (band->filterType) {
         case 0: {
             const double amplitude = pow(10.0, band->gain / 40.0);
-            exe_eq_set_coefficients(
+            exemusic_eq_set_coefficients(
                 band,
                 1.0 + alpha * amplitude,
                 -2.0 * cosine,
@@ -98,7 +98,7 @@ static inline void exe_eq_prepare_band(ExEMusicEqualizerBand *band, double sampl
             const double aMinusOne = amplitude - 1.0;
             const double twoRootAlpha = 2.0 * sqrt(amplitude) * shelfAlpha;
             if (band->filterType == 1) {
-                exe_eq_set_coefficients(
+                exemusic_eq_set_coefficients(
                     band,
                     amplitude * (aPlusOne - aMinusOne * cosine + twoRootAlpha),
                     2.0 * amplitude * (aMinusOne - aPlusOne * cosine),
@@ -108,7 +108,7 @@ static inline void exe_eq_prepare_band(ExEMusicEqualizerBand *band, double sampl
                     aPlusOne + aMinusOne * cosine - twoRootAlpha
                 );
             } else {
-                exe_eq_set_coefficients(
+                exemusic_eq_set_coefficients(
                     band,
                     amplitude * (aPlusOne + aMinusOne * cosine + twoRootAlpha),
                     -2.0 * amplitude * (aMinusOne + aPlusOne * cosine),
@@ -121,7 +121,7 @@ static inline void exe_eq_prepare_band(ExEMusicEqualizerBand *band, double sampl
             break;
         }
         case 3:
-            exe_eq_set_coefficients(
+            exemusic_eq_set_coefficients(
                 band,
                 (1.0 - cosine) / 2.0,
                 1.0 - cosine,
@@ -132,7 +132,7 @@ static inline void exe_eq_prepare_band(ExEMusicEqualizerBand *band, double sampl
             );
             break;
         case 4:
-            exe_eq_set_coefficients(
+            exemusic_eq_set_coefficients(
                 band,
                 (1.0 + cosine) / 2.0,
                 -(1.0 + cosine),
@@ -148,19 +148,19 @@ static inline void exe_eq_prepare_band(ExEMusicEqualizerBand *band, double sampl
     }
 }
 
-static inline void exe_eq_tap_init(MTAudioProcessingTapRef tap, void *clientInfo, void **tapStorageOut) {
+static inline void exemusic_eq_tap_init(MTAudioProcessingTapRef tap, void *clientInfo, void **tapStorageOut) {
     (void)tap;
     *tapStorageOut = clientInfo;
 }
 
-static inline void exe_eq_tap_finalize(MTAudioProcessingTapRef tap) {
+static inline void exemusic_eq_tap_finalize(MTAudioProcessingTapRef tap) {
     ExEMusicEqualizerTapState *state = (ExEMusicEqualizerTapState *)MTAudioProcessingTapGetStorage(tap);
     if (state == NULL) return;
     free(state->analysisSamples);
     free(state);
 }
 
-static inline void exe_eq_tap_prepare(
+static inline void exemusic_eq_tap_prepare(
     MTAudioProcessingTapRef tap,
     CMItemCount maxFrames,
     const AudioStreamBasicDescription *processingFormat
@@ -179,15 +179,15 @@ static inline void exe_eq_tap_prepare(
         memset(band->x2, 0, sizeof(band->x2));
         memset(band->y1, 0, sizeof(band->y1));
         memset(band->y2, 0, sizeof(band->y2));
-        exe_eq_prepare_band(band, processingFormat->mSampleRate);
+        exemusic_eq_prepare_band(band, processingFormat->mSampleRate);
     }
 }
 
-static inline void exe_eq_tap_unprepare(MTAudioProcessingTapRef tap) {
+static inline void exemusic_eq_tap_unprepare(MTAudioProcessingTapRef tap) {
     (void)tap;
 }
 
-static inline double exe_eq_soft_clip(double sample) {
+static inline double exemusic_eq_soft_clip(double sample) {
     const double threshold = 0.9;
     if (sample > threshold) {
         return threshold + (1.0 - threshold) * tanh((sample - threshold) / (1.0 - threshold));
@@ -198,7 +198,7 @@ static inline double exe_eq_soft_clip(double sample) {
     return sample;
 }
 
-static inline double exe_eq_process_sample(ExEMusicEqualizerTapState *state, int channel, double sample) {
+static inline double exemusic_eq_process_sample(ExEMusicEqualizerTapState *state, int channel, double sample) {
     double output = sample * state->preampGain;
     for (int index = 0; index < state->bandCount; index++) {
         ExEMusicEqualizerBand *band = &state->bands[index];
@@ -211,10 +211,10 @@ static inline double exe_eq_process_sample(ExEMusicEqualizerTapState *state, int
         band->y1[channel] = filtered;
         output = filtered;
     }
-    return isfinite(output) ? exe_eq_soft_clip(output) : 0.0;
+    return isfinite(output) ? exemusic_eq_soft_clip(output) : 0.0;
 }
 
-static inline void exe_analysis_push(ExEMusicEqualizerTapState *state, Float32 sample) {
+static inline void exemusic_analysis_push(ExEMusicEqualizerTapState *state, Float32 sample) {
     if (!state->analysisEnabled || state->analysisSamples == NULL) return;
     const uint32_t writeIndex = __atomic_load_n(&state->analysisWriteIndex, __ATOMIC_RELAXED);
     const uint32_t readIndex = __atomic_load_n(&state->analysisReadIndex, __ATOMIC_ACQUIRE);
@@ -226,7 +226,7 @@ static inline void exe_analysis_push(ExEMusicEqualizerTapState *state, Float32 s
     __atomic_store_n(&state->analysisWriteIndex, writeIndex + 1U, __ATOMIC_RELEASE);
 }
 
-static inline Float32 exe_eq_read_pcm_sample(
+static inline Float32 exemusic_eq_read_pcm_sample(
     const AudioBuffer *buffer,
     size_t sampleIndex,
     int isFloat
@@ -235,7 +235,7 @@ static inline Float32 exe_eq_read_pcm_sample(
     return ((const SInt16 *)buffer->mData)[sampleIndex] / 32768.0f;
 }
 
-static inline void exe_eq_capture_analysis(
+static inline void exemusic_eq_capture_analysis(
     ExEMusicEqualizerTapState *state,
     const AudioBufferList *bufferList,
     CMItemCount frameCount,
@@ -257,9 +257,9 @@ static inline void exe_eq_capture_analysis(
         for (CMItemCount frame = 0; frame < availableFrames; frame++) {
             Float32 mono = 0.0f;
             for (UInt32 channel = 0; channel < channels; channel++) {
-                mono += exe_eq_read_pcm_sample(&bufferList->mBuffers[channel], (size_t)frame, isFloat);
+                mono += exemusic_eq_read_pcm_sample(&bufferList->mBuffers[channel], (size_t)frame, isFloat);
             }
-            exe_analysis_push(state, mono / (Float32)channels);
+            exemusic_analysis_push(state, mono / (Float32)channels);
         }
         return;
     }
@@ -274,13 +274,13 @@ static inline void exe_eq_capture_analysis(
     for (CMItemCount frame = 0; frame < resolvedFrames; frame++) {
         Float32 mono = 0.0f;
         for (UInt32 channel = 0; channel < channels; channel++) {
-            mono += exe_eq_read_pcm_sample(buffer, (size_t)frame * samplesPerFrame + channel, isFloat);
+            mono += exemusic_eq_read_pcm_sample(buffer, (size_t)frame * samplesPerFrame + channel, isFloat);
         }
-        exe_analysis_push(state, mono / (Float32)channels);
+        exemusic_analysis_push(state, mono / (Float32)channels);
     }
 }
 
-static inline void exe_eq_tap_process(
+static inline void exemusic_eq_tap_process(
     MTAudioProcessingTapRef tap,
     CMItemCount numberFrames,
     MTAudioProcessingTapFlags flags,
@@ -309,7 +309,7 @@ static inline void exe_eq_tap_process(
     if (format.mFormatID != kAudioFormatLinearPCM || (!nonInterleaved && format.mChannelsPerFrame > 2)) return;
     if (!((isFloat && format.mBitsPerChannel == 32) || (isSignedInteger && format.mBitsPerChannel == 16))) return;
 
-    exe_eq_capture_analysis(state, bufferListInOut, *numberFramesOut, nonInterleaved, isFloat);
+    exemusic_eq_capture_analysis(state, bufferListInOut, *numberFramesOut, nonInterleaved, isFloat);
 
     for (UInt32 bufferIndex = 0; bufferIndex < bufferListInOut->mNumberBuffers; bufferIndex++) {
         AudioBuffer *audioBuffer = &bufferListInOut->mBuffers[bufferIndex];
@@ -324,7 +324,7 @@ static inline void exe_eq_tap_process(
             for (size_t sampleIndex = 0; sampleIndex < sampleCount; sampleIndex++) {
                 const int channel = nonInterleaved ? firstChannel : (int)(sampleIndex % (size_t)channelsInBuffer);
                 if (state->equalizerEnabled) {
-                    samples[sampleIndex] = (Float32)exe_eq_process_sample(state, channel, samples[sampleIndex]);
+                    samples[sampleIndex] = (Float32)exemusic_eq_process_sample(state, channel, samples[sampleIndex]);
                 }
             }
         } else {
@@ -336,14 +336,14 @@ static inline void exe_eq_tap_process(
                 const int channel = nonInterleaved ? firstChannel : (int)(sampleIndex % (size_t)channelsInBuffer);
                 if (state->equalizerEnabled) {
                     const double input = samples[sampleIndex] / 32768.0;
-                    samples[sampleIndex] = (SInt16)lrint(exe_eq_process_sample(state, channel, input) * 32767.0);
+                    samples[sampleIndex] = (SInt16)lrint(exemusic_eq_process_sample(state, channel, input) * 32767.0);
                 }
             }
         }
     }
 }
 
-static inline int exe_av_player_set_equalizer(
+static inline int exemusic_av_player_set_equalizer(
     id player,
     int enabled,
     double preamp,
@@ -366,11 +366,11 @@ static inline int exe_av_player_set_equalizer(
     NSMutableArray *inputParameters = [NSMutableArray arrayWithCapacity:audioTracks.count];
     MTAudioProcessingTapCallbacks callbacks = {0};
     callbacks.version = kMTAudioProcessingTapCallbacksVersion_0;
-    callbacks.init = exe_eq_tap_init;
-    callbacks.finalize = exe_eq_tap_finalize;
-    callbacks.prepare = exe_eq_tap_prepare;
-    callbacks.unprepare = exe_eq_tap_unprepare;
-    callbacks.process = exe_eq_tap_process;
+    callbacks.init = exemusic_eq_tap_init;
+    callbacks.finalize = exemusic_eq_tap_finalize;
+    callbacks.prepare = exemusic_eq_tap_prepare;
+    callbacks.unprepare = exemusic_eq_tap_unprepare;
+    callbacks.process = exemusic_eq_tap_process;
 
     for (AVAssetTrack *track in audioTracks) {
         ExEMusicEqualizerTapState *state = (ExEMusicEqualizerTapState *)calloc(1, sizeof(ExEMusicEqualizerTapState));
@@ -418,7 +418,7 @@ static inline int exe_av_player_set_equalizer(
     return 1;
 }
 
-static inline ExEMusicEqualizerTapState *exe_av_player_analysis_state(id player) {
+static inline ExEMusicEqualizerTapState *exemusic_av_player_analysis_state(id player) {
     AVPlayerItem *item = [(AVPlayer *)player currentItem];
     for (AVAudioMixInputParameters *parameters in item.audioMix.inputParameters) {
         MTAudioProcessingTapRef tap = parameters.audioTapProcessor;
@@ -429,14 +429,14 @@ static inline ExEMusicEqualizerTapState *exe_av_player_analysis_state(id player)
     return NULL;
 }
 
-static inline double exe_av_player_analysis_sample_rate(id player) {
-    ExEMusicEqualizerTapState *state = exe_av_player_analysis_state(player);
+static inline double exemusic_av_player_analysis_sample_rate(id player) {
+    ExEMusicEqualizerTapState *state = exemusic_av_player_analysis_state(player);
     return state == NULL ? 0.0 : state->format.mSampleRate;
 }
 
-static inline int exe_av_player_read_analysis_samples(id player, Float32 *destination, int capacity) {
+static inline int exemusic_av_player_read_analysis_samples(id player, Float32 *destination, int capacity) {
     if (destination == NULL || capacity <= 0) return 0;
-    ExEMusicEqualizerTapState *state = exe_av_player_analysis_state(player);
+    ExEMusicEqualizerTapState *state = exemusic_av_player_analysis_state(player);
     if (state == NULL) return 0;
     const uint32_t readIndex = __atomic_load_n(&state->analysisReadIndex, __ATOMIC_RELAXED);
     const uint32_t writeIndex = __atomic_load_n(&state->analysisWriteIndex, __ATOMIC_ACQUIRE);
@@ -449,7 +449,7 @@ static inline int exe_av_player_read_analysis_samples(id player, Float32 *destin
     return (int)count;
 }
 
-static inline uint32_t exe_av_player_analysis_dropped_samples(id player) {
-    ExEMusicEqualizerTapState *state = exe_av_player_analysis_state(player);
+static inline uint32_t exemusic_av_player_analysis_dropped_samples(id player) {
+    ExEMusicEqualizerTapState *state = exemusic_av_player_analysis_state(player);
     return state == NULL ? 0 : __atomic_load_n(&state->analysisDroppedSamples, __ATOMIC_RELAXED);
 }

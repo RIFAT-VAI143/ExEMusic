@@ -3,12 +3,12 @@ plugins {
     alias(libs.plugins.android.kmp.library)
 }
 
-group = "com.exe.shared.presentation"
+group = "com.exemusic.shared.presentation"
 version = "0.1.0"
 
 kotlin {
     android {
-        namespace = "com.exe.music.account.presentation"
+        namespace = "com.exemusic.music.account.presentation"
         compileSdk = 37
         minSdk = 26
     }

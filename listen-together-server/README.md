@@ -12,14 +12,14 @@ npx wrangler login      # browser auth, no card asked
 npx wrangler deploy
 ```
 
-You get `https://exe-sync.<subdomain>.workers.dev`. Put
-`wss://exe-sync.<subdomain>.workers.dev` into the app under
+You get `https://exemusic-sync.<subdomain>.workers.dev`. Put
+`wss://exemusic-sync.<subdomain>.workers.dev` into the app under
 **Settings → Integrations → Listen Together → custom server URL**.
 
 Check it is alive:
 
 ```bash
-curl https://exe-sync.<subdomain>.workers.dev/health   # {"ok":true}
+curl https://exemusic-sync.<subdomain>.workers.dev/health   # {"ok":true}
 ```
 
 Watch live logs while testing:

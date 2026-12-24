@@ -1,5 +1,5 @@
 /**
- * exe Project (C) 2026
+ * exemusic Project (C) 2026
  * Licensed under GPL-3.0 | See git history for contributors
  *
  * JioSaavn audio streaming service.

@@ -5,11 +5,11 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
-group = "com.exe.shared.presentation"
+group = "com.exemusic.shared.presentation"
 version = "0.1.0"
 kotlin {
     android {
-        namespace = "com.exe.storage.presentation"
+        namespace = "com.exemusic.storage.presentation"
         compileSdk = 37
         minSdk = 26
     }

@@ -7,13 +7,13 @@ plugins {
 }
 
 compose.resources {
-    packageOfResClass = "com.exe.music.client.shared.generated.resources"
+    packageOfResClass = "com.exemusic.music.client.shared.generated.resources"
     generateResClass = always
 }
 
 kotlin {
     android {
-        namespace = "com.exe.music.client.shared"
+        namespace = "com.exemusic.music.client.shared"
         compileSdk = 37
         minSdk = 26
     }

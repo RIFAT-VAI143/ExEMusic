@@ -119,8 +119,8 @@ object SpotifyAuth {
 
     private val tokenHook = """
         (function() {
-          if (location.origin !== '$ORIGIN' || window.__exeSpotifyHook) return;
-          window.__exeSpotifyHook = true;
+          if (location.origin !== '$ORIGIN' || window.__exemusicSpotifyHook) return;
+          window.__exemusicSpotifyHook = true;
           function report(body) { try { window.$BRIDGE.postMessage(body); } catch (_) {} }
           function isToken(url) { try { var u = new URL(String(url), location.href); return u.origin === '$ORIGIN' && u.pathname === '/api/token'; } catch (_) { return false; } }
           var fetchOriginal = window.fetch;
@@ -130,10 +130,10 @@ object SpotifyAuth {
             return response;
           };
           var open = XMLHttpRequest.prototype.open, send = XMLHttpRequest.prototype.send;
-          XMLHttpRequest.prototype.open = function(method, url) { this.__exeTokenUrl = url; return open.apply(this, arguments); };
+          XMLHttpRequest.prototype.open = function(method, url) { this.__exemusicTokenUrl = url; return open.apply(this, arguments); };
           XMLHttpRequest.prototype.send = function() {
             var xhr = this;
-            xhr.addEventListener('load', function() { if (isToken(xhr.__exeTokenUrl)) { try { report(xhr.responseText); } catch (_) {} } });
+            xhr.addEventListener('load', function() { if (isToken(xhr.__exemusicTokenUrl)) { try { report(xhr.responseText); } catch (_) {} } });
             return send.apply(this, arguments);
           };
           try { var session = document.getElementById('session'); if (session) report(session.textContent); } catch (_) {}

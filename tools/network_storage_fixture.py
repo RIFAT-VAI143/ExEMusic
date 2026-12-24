@@ -30,7 +30,7 @@ def create_audio(folder):
                                        for t in range(rate)))
 
 
-def make_server(root, host="127.0.0.1", port=8766, username="exe", password="test"):
+def make_server(root, host="127.0.0.1", port=8766, username="exemusic", password="test"):
     root = Path(root).resolve()
     authorization = "Basic " + base64.b64encode(f"{username}:{password}".encode()).decode()
 
@@ -163,7 +163,7 @@ if __name__ == "__main__":
     if not folder.is_dir():
         parser.error("--folder must be an existing directory")
     print(f"WebDAV test server: http://{args.host}:{args.port}/music/", flush=True)
-    print("Username: exe | Password: test | Redirect test base: /redirect/", flush=True)
+    print("Username: exemusic | Password: test | Redirect test base: /redirect/", flush=True)
     with make_server(folder, args.host, args.port) as server:
         try:
             server.serve_forever()

@@ -3,10 +3,10 @@
 #import <Security/Security.h>
 #include <string.h>
 
-static inline CFMutableDictionaryRef exe_keychain_query(const char *account) {
+static inline CFMutableDictionaryRef exemusic_keychain_query(const char *account) {
     if (account == NULL) return NULL;
     CFStringRef serviceString = CFStringCreateWithCString(
-        kCFAllocatorDefault, "com.exe.music.youtube", kCFStringEncodingUTF8
+        kCFAllocatorDefault, "com.exemusic.music.youtube", kCFStringEncodingUTF8
     );
     CFStringRef accountString = CFStringCreateWithCString(
         kCFAllocatorDefault, account, kCFStringEncodingUTF8
@@ -31,13 +31,13 @@ static inline CFMutableDictionaryRef exe_keychain_query(const char *account) {
     return query;
 }
 
-static inline int exe_keychain_read(
+static inline int exemusic_keychain_read(
     const char *account,
     char *buffer,
     size_t capacity
 ) {
     if (buffer == NULL || capacity == 0) return (int)errSecParam;
-    CFMutableDictionaryRef query = exe_keychain_query(account);
+    CFMutableDictionaryRef query = exemusic_keychain_query(account);
     if (query == NULL) return (int)errSecAllocate;
     CFDictionarySetValue(query, kSecReturnData, kCFBooleanTrue);
     CFDictionarySetValue(query, kSecMatchLimit, kSecMatchLimitOne);
@@ -62,13 +62,13 @@ static inline int exe_keychain_read(
     return (int)dataLength;
 }
 
-static inline int exe_keychain_write(
+static inline int exemusic_keychain_write(
     const char *account,
     const char *bytes,
     size_t length
 ) {
     if (bytes == NULL || length == 0) return (int)errSecParam;
-    CFMutableDictionaryRef query = exe_keychain_query(account);
+    CFMutableDictionaryRef query = exemusic_keychain_query(account);
     if (query == NULL) return (int)errSecAllocate;
     CFDataRef value = CFDataCreate(kCFAllocatorDefault, (const UInt8 *)bytes, (CFIndex)length);
     if (value == NULL) {
@@ -101,8 +101,8 @@ static inline int exe_keychain_write(
     return (int)status;
 }
 
-static inline int exe_keychain_clear(const char *account) {
-    CFMutableDictionaryRef query = exe_keychain_query(account);
+static inline int exemusic_keychain_clear(const char *account) {
+    CFMutableDictionaryRef query = exemusic_keychain_query(account);
     if (query == NULL) return (int)errSecAllocate;
     OSStatus status = SecItemDelete(query);
     CFRelease(query);

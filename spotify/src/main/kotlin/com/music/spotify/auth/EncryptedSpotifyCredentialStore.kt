@@ -65,5 +65,5 @@ class EncryptedSpotifyCredentialStore(context: Context) : SpotifyCredentialStore
         }.generateKey()
     }
 
-    private companion object { const val KeyAlias = "exe.spotify-provider.v1" }
+    private companion object { const val KeyAlias = "exemusic.spotify-provider.v1" }
 }

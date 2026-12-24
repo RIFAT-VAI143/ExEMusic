@@ -50,7 +50,7 @@ object LastFM {
         format: String = "json"
     ) {
         contentType(ContentType.Application.FormUrlEncoded)
-        userAgent("exe (https://github.com/RIFAT-VAI143/ExEMusic)")
+        userAgent("exemusic (https://github.com/RIFAT-VAI143/ExEMusic)")
         val paramsForSig = mutableMapOf(
             "method" to method,
             "api_key" to apiKey

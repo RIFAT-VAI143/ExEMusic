@@ -116,18 +116,18 @@
                 <data android:pathPrefix="/listen" />
             </intent-filter>
 
-            <!-- Party invite: exe://party/CODE -->
+            <!-- Party invite: exemusic://party/CODE -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
 
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
 
-                <data android:scheme="exe" />
+                <data android:scheme="exemusic" />
                 <data android:host="party" />
             </intent-filter>
 
-            <!-- General ExEMusic scheme for direct deep links (exe://watch?v=..., exe://playlist?list=..., etc.) -->
+            <!-- General ExEMusic scheme for direct deep links (exemusic://watch?v=..., exemusic://playlist?list=..., etc.) -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <action android:name="android.media.action.MEDIA_PLAY_FROM_SEARCH" />
@@ -135,7 +135,7 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
 
-                <data android:scheme="exe" />
+                <data android:scheme="exemusic" />
             </intent-filter>
 
             <!-- Custom scheme for direct opens from browser (works in ALL browsers) -->
@@ -191,7 +191,7 @@
 
                 <data android:scheme="http" />
                 <data android:scheme="https" />
-                <data android:host="exe.aryavl.com" />
+                <data android:host="exemusic.aryavl.com" />
                 <!-- video prefix -->
                 <data android:pathPrefix="/v/" />
                 <data android:pathPrefix="/watch" />
@@ -511,9 +511,9 @@
             android:label="@string/widget_music_player">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-                <action android:name="com.exe.music.widget.PLAY_PAUSE" />
-                <action android:name="com.exe.music.widget.LIKE" />
-                <action android:name="com.exe.music.widget.UPDATE_WIDGET" />
+                <action android:name="com.exemusic.music.widget.PLAY_PAUSE" />
+                <action android:name="com.exemusic.music.widget.LIKE" />
+                <action android:name="com.exemusic.music.widget.UPDATE_WIDGET" />
             </intent-filter>
 
             <meta-data
@@ -539,7 +539,7 @@
             android:label="@string/widget_now_playing">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-                <action android:name="com.exe.music.widget.UPDATE_WIDGET" />
+                <action android:name="com.exemusic.music.widget.UPDATE_WIDGET" />
             </intent-filter>
 
             <meta-data
@@ -554,7 +554,7 @@
             android:label="@string/widget_lyrics">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-                <action android:name="com.exe.music.widget.UPDATE_WIDGET" />
+                <action android:name="com.exemusic.music.widget.UPDATE_WIDGET" />
             </intent-filter>
 
             <meta-data
@@ -569,9 +569,9 @@
             android:label="@string/widget_turntable">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-                <action android:name="com.exe.music.widget.TURNTABLE_PLAY_PAUSE" />
-                <action android:name="com.exe.music.widget.TURNTABLE_LIKE" />
-                <action android:name="com.exe.music.widget.UPDATE_TURNTABLE_WIDGET" />
+                <action android:name="com.exemusic.music.widget.TURNTABLE_PLAY_PAUSE" />
+                <action android:name="com.exemusic.music.widget.TURNTABLE_LIKE" />
+                <action android:name="com.exemusic.music.widget.UPDATE_TURNTABLE_WIDGET" />
             </intent-filter>
 
             <meta-data
@@ -582,7 +582,7 @@
         <!-- Google Cast Options Provider -->
         <meta-data
             android:name="com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME"
-            android:value="com.exe.music.cast.CastOptionsProvider" />
+            android:value="com.exemusic.music.cast.CastOptionsProvider" />
     </application>
 
 </manifest>

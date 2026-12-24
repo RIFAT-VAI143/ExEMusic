@@ -2,7 +2,7 @@
 
 ## Shared implementation
 
-The active repository is `artifacts/worktrees/exe-kmp-remote` in the outer
+The active repository is `artifacts/worktrees/exemusic-kmp-remote` in the outer
 workspace. Its `:network-storage-core` module owns portable source/credential
 models, source validation, logical media IDs, library scanning, metadata/artwork
 selection, file-source contracts, typed errors, and seek-window bounds. It targets
@@ -23,7 +23,7 @@ Android java.net.URI implementation, including reserved characters and Unicode.
 
 ## Android fixes
 
-The outer media-source resolver sent `exe-network://` items through YouTube
+The outer media-source resolver sent `exemusic-network://` items through YouTube
 resolution even though the inner data-source resolver already bypassed them.
 `isDirectMediaSource` now supplies the rule for both resolvers and their URL and
 analysis-head prefetch entry points. Network items reach the remote data source;
@@ -73,7 +73,7 @@ Android SDK for the app test:
 
 ```sh
 ./gradlew -p clients/kmp :network-storage-core:desktopTest :network-storage-transports:desktopTest
-./gradlew :app:testUniversalFossDebugUnitTest --tests com.exe.music.playback.NetworkPlaybackRoutingTest
+./gradlew :app:testUniversalFossDebugUnitTest --tests com.exemusic.music.playback.NetworkPlaybackRoutingTest
 ```
 
 Both Android build workflows run these checks, and the KMP workflow runs core
@@ -101,7 +101,7 @@ python tools/network_storage_fixture.py --host 0.0.0.0
 
 It generates a one-minute WAV with a different tone every ten seconds. On a
 phone connected to the same LAN, add a WebDAV source with address
-`http://YOUR_COMPUTER_LAN_IP:8766/music/`, username `exe`, password `test`.
+`http://YOUR_COMPUTER_LAN_IP:8766/music/`, username `exemusic`, password `test`.
 An Android emulator uses `10.0.2.2` for its host computer. Allow the Python server
 on the private LAN if the OS firewall asks. Stop it with Ctrl+C when done.
 
@@ -132,6 +132,6 @@ Once these local changes are pushed, trigger on their branch:
 gh workflow run build.yml --repo RIFAT-VAI143/ExEMusic-KMP --ref YOUR_BRANCH -f test_release=true
 ```
 
-Download `exe-universal-gms-test-release-RUN_NUMBER` from that run's Artifacts.
+Download `exemusic-universal-gms-test-release-RUN_NUMBER` from that run's Artifacts.
 The current session could not push or dispatch the build because outbound GitHub
 API connections are blocked. No new Actions run or APK is claimed.

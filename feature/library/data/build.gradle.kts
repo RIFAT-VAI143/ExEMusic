@@ -4,12 +4,12 @@ plugins {
     alias(libs.plugins.kotlin.ksp)
 }
 
-group = "com.exe.shared.data"
+group = "com.exemusic.shared.data"
 version = "0.1.0"
 
 kotlin {
     android {
-        namespace = "com.exe.music.library.data"
+        namespace = "com.exemusic.music.library.data"
         compileSdk = 37
         minSdk = 26
     }

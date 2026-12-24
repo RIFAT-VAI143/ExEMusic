@@ -4,12 +4,12 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
-group = "com.exe.shared"
+group = "com.exemusic.shared"
 version = "0.1.0"
 
 kotlin {
     android {
-        namespace = "com.exe.shared.lyrics.data"
+        namespace = "com.exemusic.shared.lyrics.data"
         compileSdk = 37
         minSdk = 26
     }

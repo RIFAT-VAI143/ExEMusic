@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.exe.storage"
+    namespace = "com.exemusic.storage"
     compileSdk = 37
     defaultConfig { minSdk = 26 }
     compileOptions {

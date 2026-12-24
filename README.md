@@ -32,7 +32,9 @@
   <p><strong>UPI ID:</strong> <code>cosmictaser@okicici</code><br><strong>UPI payment link:</strong> <code>upi://pay?pa=cosmictaser%40okicici&amp;pn=CosmicTaser&amp;cu=INR</code></p>
   <p>
     <a href=".github/CONTRIBUTING.md">Contributing</a> ·
-    <a href="https://discord.gg/Ejeb4cmzfd">Community</a>
+    <a href="https://github.com/RIFAT-VAI143/ExEMusic/actions">GitHub Actions</a> ·
+    <a href="https://github.com/RIFAT-VAI143/ExEMusic/releases">Download APK</a> ·
+    <a href="https://t.me/+ZUqCRnxxr3E0MzU9">Telegram Community</a>
   </p>
   <p>
     <img src="https://img.shields.io/github/license/RIFAT-VAI143/ExEMusic?style=flat" alt="GPL-3.0 license">
@@ -143,7 +145,7 @@ AI agents should also follow the [Agent Contribution Guide](AGENT_CONTRIBUTION_G
 
 ## Support
 
-- [Discord community](https://discord.gg/Ejeb4cmzfd)
+- [Telegram community](https://t.me/+ZUqCRnxxr3E0MzU9)
 - [Support ExEMusic on Ko-fi](https://ko-fi.com/cosmictaser)
 - [Project website (being reworked)](https://cosmictaser.de5.net)
 

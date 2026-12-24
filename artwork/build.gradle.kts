@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace = "com.exe.artwork"
+    namespace = "com.exemusic.artwork"
     compileSdk = 37
     defaultConfig { minSdk = 26 }
     compileOptions {

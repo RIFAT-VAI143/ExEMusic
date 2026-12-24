@@ -29,7 +29,7 @@ interface NativeEvents {
 object NativeBridge {
 
     init {
-        System.loadLibrary("exe_spotify")
+        System.loadLibrary("exemusic_spotify")
     }
 
     /**

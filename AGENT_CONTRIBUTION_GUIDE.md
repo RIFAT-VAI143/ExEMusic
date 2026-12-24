@@ -80,7 +80,7 @@ Do not create a module for a handful of files, a single screen, or organization 
 
 ## Motion and micro-interactions
 
-Use [`contributor/skills/exe-android-motion/SKILL.md`](contributor/skills/exe-android-motion/SKILL.md) for every UI feature that changes or adds interactive behavior. New interactive controls should provide concise micro-feedback when it helps users understand press, selection, progress, success, or dismissal. Motion must serve feedback or spatial understanding; do not animate every element just to add movement.
+Use [`contributor/skills/exemusic-android-motion/SKILL.md`](contributor/skills/exemusic-android-motion/SKILL.md) for every UI feature that changes or adds interactive behavior. New interactive controls should provide concise micro-feedback when it helps users understand press, selection, progress, success, or dismissal. Motion must serve feedback or spatial understanding; do not animate every element just to add movement.
 
 Use Compose animation APIs and the project's existing motion primitives. Keep transitions interruptible, brief, and consistent with the gesture. Prefer animating draw/layer properties where that avoids per-frame recomposition. Respect Android's animator duration scale and avoid motion that impairs readability, playback controls, or accessibility. Test motion on a real device or emulator when possible, including reduced/disabled animation settings.
 
@@ -124,7 +124,7 @@ Before reporting completion:
 
 ## Requirement discovery before implementation
 
-For a substantial feature, broad redesign, or ambiguous UX/architecture request, automatically use [ExEMusic Grill Me](contributor/skills/exe-grill-me/SKILL.md) before making dependent implementation choices. Inspect the repo first and ask one focused question at a time only when the answer materially changes behavior, architecture, safety, privacy, licensing, or scope. Include a recommended answer. Do not ask questions the codebase can answer, and do not slow down clear low-risk work with unnecessary grilling. If an answer is required, pause only the dependent work and continue independent discovery.
+For a substantial feature, broad redesign, or ambiguous UX/architecture request, automatically use [ExEMusic Grill Me](contributor/skills/exemusic-grill-me/SKILL.md) before making dependent implementation choices. Inspect the repo first and ask one focused question at a time only when the answer materially changes behavior, architecture, safety, privacy, licensing, or scope. Include a recommended answer. Do not ask questions the codebase can answer, and do not slow down clear low-risk work with unnecessary grilling. If an answer is required, pause only the dependent work and continue independent discovery.
 
 ## Bundled skills
 
@@ -132,7 +132,7 @@ The complete skill folders are checked into [`contributor/skills/`](contributor/
 
 ### Clarifying requirements and modeling decisions
 
-- [ExEMusic Grill Me](contributor/skills/exe-grill-me/SKILL.md) — automatically clarify consequential unknowns before substantial implementations.
+- [ExEMusic Grill Me](contributor/skills/exemusic-grill-me/SKILL.md) — automatically clarify consequential unknowns before substantial implementations.
 - [Grill Me](contributor/skills/grill-me/SKILL.md) and [Grilling](contributor/skills/grilling/SKILL.md) — interview approach; ask one question at a time and recommend an answer.
 - [Grill with Docs](contributor/skills/grill-with-docs/SKILL.md) — optional decision docs when requested; do not recreate `docs/` unless asked.
 - [Domain modeling](contributor/skills/domain-modeling/SKILL.md) and [Decision mapping](contributor/skills/decision-mapping/SKILL.md) — model complex domains and dependencies between product choices.
@@ -151,7 +151,7 @@ The complete skill folders are checked into [`contributor/skills/`](contributor/
 
 ### Animation and interaction design
 
-- [ExEMusic Android motion](contributor/skills/exe-android-motion/SKILL.md) — required motion rules for Compose UI in this project.
+- [ExEMusic Android motion](contributor/skills/exemusic-android-motion/SKILL.md) — required motion rules for Compose UI in this project.
 - [Animate](contributor/skills/animate/SKILL.md) — web animation implementation; use its reasoning only, not its web code, for Android.
 - [Animate Expo](contributor/skills/animate-expo/SKILL.md) — React Native and Expo only; not an implementation guide for Compose.
 - [Animation vocabulary](contributor/skills/animation-vocabulary/SKILL.md) — motion terminology.

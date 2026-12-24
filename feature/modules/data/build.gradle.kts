@@ -2,11 +2,11 @@ plugins {
     alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.android.kmp.library)
 }
-group = "com.exe.shared.data"
+group = "com.exemusic.shared.data"
 version = "0.1.0"
 kotlin {
     android {
-        namespace = "com.exe.music.modules.runtime"
+        namespace = "com.exemusic.music.modules.runtime"
         compileSdk = 37
         minSdk = 26
     }

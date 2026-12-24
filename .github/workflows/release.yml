@@ -76,17 +76,17 @@ jobs:
           TAG="${{ github.event.inputs.tag || github.ref_name }}"
           test "${TAG#v}" = "$VERSION"
           VERSION_CODE=$(python3 -c 'import sys; a,b,c=(int(v) for v in sys.argv[1].split(".")); print((a*10000+b*100+c)*10000+9999)' "$VERSION")
-          cp app/build/outputs/apk/universalGms/release/*.apk exe-universal-gms.apk
-          cp app/build/outputs/apk/arm32Gms/release/*.apk exe-arm32-gms.apk
-          cp app/build/outputs/apk/universalFoss/release/*.apk exe-universal-foss.apk
-          cp app/build/outputs/apk/arm32Foss/release/*.apk exe-arm32-foss.apk
+          cp app/build/outputs/apk/universalGms/release/*.apk exemusic-universal-gms.apk
+          cp app/build/outputs/apk/arm32Gms/release/*.apk exemusic-arm32-gms.apk
+          cp app/build/outputs/apk/universalFoss/release/*.apk exemusic-universal-foss.apk
+          cp app/build/outputs/apk/arm32Foss/release/*.apk exemusic-arm32-foss.apk
           IMAGE_ARGS=()
           if [ -n "${UPDATER_IMAGE_URL:-}" ]; then IMAGE_ARGS+=(--image "$UPDATER_IMAGE_URL"); fi
-          python3 tools/publish_updater_metadata.py --version "$VERSION" --version-code "$VERSION_CODE" --release-notes ".github/release-notes/$TAG.md" --output updater.json "${IMAGE_ARGS[@]}" exe-universal-gms.apk exe-arm32-gms.apk exe-universal-foss.apk exe-arm32-foss.apk
+          python3 tools/publish_updater_metadata.py --version "$VERSION" --version-code "$VERSION_CODE" --release-notes ".github/release-notes/$TAG.md" --output updater.json "${IMAGE_ARGS[@]}" exemusic-universal-gms.apk exemusic-arm32-gms.apk exemusic-universal-foss.apk exemusic-arm32-foss.apk
 
       - name: Upload APKs and updater metadata to Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="${{ github.event.inputs.tag || github.ref_name }}"
-          gh release upload "$TAG" exe-universal-gms.apk exe-arm32-gms.apk exe-universal-foss.apk exe-arm32-foss.apk updater.json --repo "${{ github.repository }}" --clobber
+          gh release upload "$TAG" exemusic-universal-gms.apk exemusic-arm32-gms.apk exemusic-universal-foss.apk exemusic-arm32-foss.apk updater.json --repo "${{ github.repository }}" --clobber

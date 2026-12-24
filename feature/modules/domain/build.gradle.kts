@@ -3,11 +3,11 @@ plugins {
     alias(libs.plugins.android.kmp.library)
     alias(libs.plugins.kotlin.serialization)
 }
-group = "com.exe.shared"
+group = "com.exemusic.shared"
 version = "0.1.0"
 kotlin {
     android {
-        namespace = "com.exe.music.modules.core"
+        namespace = "com.exemusic.music.modules.core"
         compileSdk = 37
         minSdk = 26
     }
