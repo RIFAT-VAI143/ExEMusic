@@ -1,0 +1,6 @@
+# Every change is reviewed by the maintainer. Add owners per area as the team grows.
+*                         @RIFAT-VAI143
+
+# Release and CI changes
+/.github/                 @RIFAT-VAI143
+/version.properties       @RIFAT-VAI143
