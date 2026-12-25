@@ -10,7 +10,7 @@ version = "0.1.0"
 
 kotlin {
     android {
-        namespace = "com.exemusic.music.shared.playback.presentation"
+        namespace = "com.exe.music.shared.playback.presentation"
         compileSdk = 37
         minSdk = 26
     }

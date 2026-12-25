@@ -73,7 +73,7 @@ Android SDK for the app test:
 
 ```sh
 ./gradlew -p clients/kmp :network-storage-core:desktopTest :network-storage-transports:desktopTest
-./gradlew :app:testUniversalFossDebugUnitTest --tests com.exemusic.music.playback.NetworkPlaybackRoutingTest
+./gradlew :app:testUniversalFossDebugUnitTest --tests com.exe.music.playback.NetworkPlaybackRoutingTest
 ```
 
 Both Android build workflows run these checks, and the KMP workflow runs core

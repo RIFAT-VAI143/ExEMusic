@@ -58,7 +58,7 @@
     <string name="collaborator_section">COLLABORATEUR</string>
     <string name="app_info_section">INFORMATIONS DE L\'APPLICATION</string>
     <string name="community_section">COMMUNAUTÉ</string>
-    <string name="developer_name">Aryan (CosmicTaser)</string>
+    <string name="developer_name">RIFAT-VAI143</string>
     <string name="app_developer">Développeur principal</string>
     <string name="website">Site web</string>
     <string name="collaborator_tboyke">T-Boyke</string>
@@ -67,8 +67,8 @@
     <string name="view_version_history">Voir l\'historique des versions</string>
     <string name="github_repository">Dépôt GitHub</string>
     <string name="view_source_code">Voir le code source</string>
-    <string name="telegram_channel">Telegram</string>
-    <string name="join_telegram">Rejoindre notre communauté Telegram</string>
+    <string name="discord_channel">Discord</string>
+    <string name="join_discord">Rejoindre notre communauté Discord</string>
     <string name="see_community_heroes">Voir les héros de la communauté</string>
     <string name="report_issue_title_about">Signaler un problème</string>
     <string name="bugs_feedback">Bugs &amp; retours</string>

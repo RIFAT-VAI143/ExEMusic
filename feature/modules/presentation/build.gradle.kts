@@ -8,7 +8,7 @@ group = "com.exemusic.shared.presentation"
 version = "0.1.0"
 kotlin {
     android {
-        namespace = "com.exemusic.music.modules.presentation"
+        namespace = "com.exe.music.modules.presentation"
         compileSdk = 37
         minSdk = 26
     }

@@ -5,7 +5,7 @@
 *.aab
 
 # Standalone web portal repo
-exemusic-web/
+convx-web/
 
 # Files for the ART/Dalvik VM
 *.dex
@@ -157,7 +157,7 @@ merge_strings.py
 # Local design reference/prototype, not app source
 stitch_lucid_glass_music/
 app/arm64Gms
-ExEMusic_GitHub_Analytics.xlsx
+Convx_GitHub_Analytics.xlsx
 
 # Workspace-local native toolchains and Cargo outputs.
 .tools/
@@ -181,8 +181,8 @@ sh.exe.stackdump
 !.github/release-notes/*.md
 
 # Local data and tooling files
-/ExEMusic*.csv
-/ExEMusic*Analytics.xlsx
+/Convx*.csv
+/Convx*Analytics.xlsx
 skills-lock.json
 renovate.json
 

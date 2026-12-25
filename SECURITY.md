@@ -8,7 +8,7 @@ Only the latest release (and the current nightly/beta build) are supported with 
 
 Please **do not** open a public GitHub issue for security vulnerabilities.
 
-Instead, report it privately via [GitHub Security Advisories](https://github.com/RIFAT-VAI143/ExEMusic/security/advisories/new) for this repo, or reach out on [Discord](https://t.me/+ZUqCRnxxr3E0MzU9) to arrange a private disclosure.
+Instead, report it privately via [GitHub Security Advisories](https://github.com/RIFAT-VAI143/ExEMusic/security/advisories/new) for this repo, or reach out on [Discord](https://discord.gg/SaJXZhzcv) to arrange a private disclosure.
 
 Include:
 - A description of the vulnerability and its impact.

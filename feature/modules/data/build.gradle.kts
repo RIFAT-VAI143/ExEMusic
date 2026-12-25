@@ -6,7 +6,7 @@ group = "com.exemusic.shared.data"
 version = "0.1.0"
 kotlin {
     android {
-        namespace = "com.exemusic.music.modules.runtime"
+        namespace = "com.exe.music.modules.runtime"
         compileSdk = 37
         minSdk = 26
     }

@@ -3,11 +3,6 @@
   <h1>ExEMusic</h1>
   <p><strong>An open-source Android music player with a calm, glass-inspired interface.</strong></p>
   <p>
-    <a href="https://trendshift.io/repositories/98501?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-98501" target="_blank" rel="noopener noreferrer">
-      <img src="https://trendshift.io/api/badge/trendshift/repositories/98501/daily?language=Kotlin" alt="RIFAT-VAI143/ExEMusic | Trendshift" width="250" height="55">
-    </a>
-  </p>
-  <p>
     <a href="https://github.com/RIFAT-VAI143/ExEMusic/releases/tag/2.0.4-nightly">
       <img src="https://img.shields.io/badge/Download-Nightly%202.0.4-5268D8?style=for-the-badge&logo=android&logoColor=white" alt="Download ExEMusic Nightly 2.0.4">
     </a>
@@ -22,19 +17,9 @@
     </a>
   </p>
   <p>
-    <a href="https://ko-fi.com/cosmictaser">
-      <img src="https://img.shields.io/badge/Support-Ko--fi-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white" alt="Support ExEMusic on Ko-fi">
-    </a>
-    <a href="upi://pay?pa=cosmictaser%40okicici&pn=CosmicTaser&cu=INR">
-      <img src="https://img.shields.io/badge/Donate-UPI-6B4EFF?style=for-the-badge" alt="Donate via UPI">
-    </a>
-  </p>
-  <p><strong>UPI ID:</strong> <code>cosmictaser@okicici</code><br><strong>UPI payment link:</strong> <code>upi://pay?pa=cosmictaser%40okicici&amp;pn=CosmicTaser&amp;cu=INR</code></p>
-  <p>
     <a href=".github/CONTRIBUTING.md">Contributing</a> ·
-    <a href="https://github.com/RIFAT-VAI143/ExEMusic/actions">GitHub Actions</a> ·
-    <a href="https://github.com/RIFAT-VAI143/ExEMusic/releases">Download APK</a> ·
-    <a href="https://t.me/+ZUqCRnxxr3E0MzU9">Telegram Community</a>
+    <a href="https://discord.gg/SaJXZhzcv">Discord</a> ·
+    <a href="https://t.me/+ZUqCRnxxr3E0MzU9">Telegram</a>
   </p>
   <p>
     <img src="https://img.shields.io/github/license/RIFAT-VAI143/ExEMusic?style=flat" alt="GPL-3.0 license">
@@ -145,9 +130,9 @@ AI agents should also follow the [Agent Contribution Guide](AGENT_CONTRIBUTION_G
 
 ## Support
 
+- [Discord community](https://discord.gg/SaJXZhzcv)
 - [Telegram community](https://t.me/+ZUqCRnxxr3E0MzU9)
-- [Support ExEMusic on Ko-fi](https://ko-fi.com/cosmictaser)
-- [Project website (being reworked)](https://cosmictaser.de5.net)
+- [GitHub Discussions](https://github.com/RIFAT-VAI143/ExEMusic/discussions)
 
 ## Legal
 
@@ -157,7 +142,7 @@ ExEMusic is licensed under the GNU General Public License v3.0. See [LICENSE](LI
 
 ## Star history
 
-<a href="https://www.star-history.com/?repos=cosmictaserdev-creator%2FExEMusic&type=date&legend=top-left">
+<a href="https://www.star-history.com/?repos=RIFAT-VAI143%2FExEMusic&type=date&legend=top-left">
  <picture>
    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=RIFAT-VAI143/ExEMusic&type=date&theme=dark&legend=top-left" />
    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=RIFAT-VAI143/ExEMusic&type=date&theme=light&legend=top-left" />
@@ -167,4 +152,4 @@ ExEMusic is licensed under the GNU General Public License v3.0. See [LICENSE](LI
 
 ---
 
-Maintained by [Aryan (Cosmic Taser)](https://github.com/cosmictaserdev-creator).
+Fork maintained by [RIFAT-VAI143](https://github.com/RIFAT-VAI143). Original upstream attribution is retained in [NOTICE](NOTICE).

@@ -1,6 +1,8 @@
 # ExEMusic Agent Contribution Guide
 
-**Project owner:** Cosmic Taser (`@cosmictaserdev-creator`)
+**Project maintainer:** RIFAT-VAI143 (`@RIFAT-VAI143`)
+
+This repository is an independently maintained ExEMusic fork. Original upstream attribution is retained in NOTICE.
 
 This guide is the contribution contract for AI agents working in ExEMusic. Read it before exploring or changing code. Use the bundled skills under [`contributor/skills/`](contributor/skills/) when their topic applies. The Android Compose and ExEMusic motion skills are required for UI work.
 

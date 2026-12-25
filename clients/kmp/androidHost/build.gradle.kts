@@ -5,11 +5,11 @@ plugins {
 }
 
 android {
-    namespace = "com.exemusic.music.client.androidhost"
+    namespace = "com.exe.music.client.androidhost"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.exemusic.music.client.androidhost"
+        applicationId = "com.exe.music.client.androidhost"
         minSdk = 26
         targetSdk = 36
         versionCode = 1

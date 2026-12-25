@@ -9,7 +9,7 @@ version = "0.1.0"
 
 kotlin {
     android {
-        namespace = "com.exemusic.music.library.data"
+        namespace = "com.exe.music.library.data"
         compileSdk = 37
         minSdk = 26
     }
